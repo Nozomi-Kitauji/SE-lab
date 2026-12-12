@@ -1,6 +1,7 @@
 {
   "plugins": [
     { "module": "./src/plugins/plugin-stats" },
-    { "module": "./src/plugins/plugin-dir" }
+    { "module": "./src/plugins/plugin-dir" },
+    { "module": "./src/plugins/plugin-box" }
   ]
 }
