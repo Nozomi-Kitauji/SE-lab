@@ -1,20 +1,22 @@
 import { createInterface } from 'node:readline';
 import { createApp } from './host/createApp.ts';
-import StatsPlugin from './plugins/plugin-stats/index.ts';
-import statsManifest from './plugins/plugin-stats/package.json' with { type: 'json' };
-import DirPlugin from './plugins/plugin-dir/index.ts';
-import dirManifest from './plugins/plugin-dir/package.json' with { type: 'json' };
+import { PluginLoader } from './host/PluginLoader.ts';
 
 const { cli, registry } = createApp();
-if (process.argv.includes('--plugins')) {
-  for (const [plugin, manifest] of [
-    [new StatsPlugin(), statsManifest],
-    [new DirPlugin(), dirManifest],
-  ] as const) {
-    const result = registry.load(plugin, manifest);
-    if (!result.ok) console.log(result.error);
-  }
+const loader = new PluginLoader(registry, console.log);
+const args = process.argv.slice(2);
+
+if (args.length === 1 && args[0] === '--plugins') {
+  await loader.fromCode(import.meta.filename, [
+    { module: './plugins/plugin-stats', load: () => import('./plugins/plugin-stats/index.ts') },
+    { module: './plugins/plugin-dir', load: () => import('./plugins/plugin-dir/index.ts') },
+  ]);
+} else if (args.length === 2 && args[0] === '--config') {
+  await loader.fromConfig(args[1]);
+} else if (args.includes('--config')) {
+  console.log('error: invalid plugin config');
 }
+
 const input=createInterface({input:process.stdin,output:process.stdout,terminal:!!process.stdin.isTTY});
 console.log("svg-editor 0.1 — type 'help' for commands");
 if (process.stdin.isTTY) input.setPrompt('svg> ');

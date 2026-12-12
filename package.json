@@ -16,6 +16,7 @@
     "node": ">=24"
   },
   "dependencies": {
+    "import-meta-resolve": "4.2.0",
     "sax": "^1.4.1"
   },
   "devDependencies": {
