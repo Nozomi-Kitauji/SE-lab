@@ -10,6 +10,7 @@ if (args.length === 1 && args[0] === '--plugins') {
   await loader.fromCode(import.meta.filename, [
     { module: './plugins/plugin-stats', load: () => import('./plugins/plugin-stats/index.ts') },
     { module: './plugins/plugin-dir', load: () => import('./plugins/plugin-dir/index.ts') },
+    { module: './plugins/plugin-box', load: () => import('./plugins/plugin-box/index.ts') },
   ]);
 } else if (args.length === 2 && args[0] === '--config') {
   await loader.fromConfig(args[1]);
